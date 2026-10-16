@@ -136,7 +136,7 @@ $purple: #8b00e8;
 .dash-welcome__title {
   margin: 0;
 
-  color: #101827;
+  color: #12366b;
 
   font-size: 30px;
 
@@ -145,6 +145,10 @@ $purple: #8b00e8;
   letter-spacing: -0.5px;
 
   line-height: 1.2;
+
+  .dash-welcome__title-user {
+    color: #ff821b;
+  }
 }
 
 .dash-welcome__sub {
@@ -746,6 +750,12 @@ $purple: #8b00e8;
   color: #657184;
 }
 
+.dash-list__icon-wrap--unread {
+  background: #eaf2ff;
+
+  color: #2563eb;
+}
+
 // =====================================================
 // LIST DETAILS
 // =====================================================
@@ -922,10 +932,6 @@ $purple: #8b00e8;
 // =====================================================
 
 @media (min-width: 1440px) {
-  .government-dashboard {
-    padding: 32px 40px 46px;
-  }
-
   .dash-welcome {
     min-height: 300px;
 
@@ -950,10 +956,6 @@ $purple: #8b00e8;
 // =====================================================
 
 @media (max-width: 1439px) {
-  .government-dashboard {
-    padding: 28px 30px 40px;
-  }
-
   .dash-welcome {
     min-height: 195px;
 
@@ -980,10 +982,6 @@ $purple: #8b00e8;
 // =====================================================
 
 @media (max-width: 1199px) {
-  .government-dashboard {
-    padding: 24px 22px 36px;
-  }
-
   .dash-welcome {
     min-height: 175px;
 
@@ -1036,10 +1034,6 @@ $purple: #8b00e8;
 // =====================================================
 
 @media (max-width: 991px) {
-  .government-dashboard {
-    padding: 22px 18px 34px;
-  }
-
   .dash-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
@@ -1071,7 +1065,7 @@ $purple: #8b00e8;
 
 @media (max-width: 767px) {
   .government-dashboard {
-    padding: 18px 14px 28px;
+    padding: 20px 16px 30px;
   }
 
   .dash-welcome {
@@ -1331,10 +1325,6 @@ $purple: #8b00e8;
 // =====================================================
 
 @media (max-width: 480px) {
-  .government-dashboard {
-    padding: 14px 10px 24px;
-  }
-
   .dash-welcome {
     min-height: 145px;
 
@@ -1469,10 +1459,6 @@ $purple: #8b00e8;
 // =====================================================
 
 @media (max-width: 380px) {
-  .government-dashboard {
-    padding: 12px 9px 20px;
-  }
-
   .dash-stats {
     grid-template-columns: 1fr;
 
@@ -1507,10 +1493,6 @@ $purple: #8b00e8;
 // =====================================================
 
 @media (max-width: 320px) {
-  .government-dashboard {
-    padding: 10px 7px 18px;
-  }
-
   .dash-welcome {
     padding: 16px 12px;
   }

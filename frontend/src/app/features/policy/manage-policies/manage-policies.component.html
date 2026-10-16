@@ -521,6 +521,16 @@
                                                 <span class="material-icons">undo</span>
                                                 Reject deletion
                                             </button>
+                                            } @else {
+                                            <button type="button" (click)="viewPolicy(policy)">
+                                                <span class="material-icons">visibility</span>
+                                                View Details
+                                            </button>
+
+                                            <button type="button" (click)="openViewDeleteReason(policy)">
+                                                <span class="material-icons">info</span>
+                                                View Deletion Reason
+                                            </button>
                                             }
                                             }
 
@@ -597,6 +607,7 @@
         [messageBefore]="confirmMessageBefore" [highlightText]="confirmHighlight" [messageAfter]="confirmMessageAfter"
         [parseQuotes]="confirmParseQuotes" [variant]="confirmVariant" [isLoading]="confirmLoading"
         [errorMessage]="confirmErrorMessage" [confirmText]="confirmText" [showCancel]="showCancelConfirm"
+        [dialogClass]="confirmTitle === 'Delete Policy' ? 'confirm-modal--delete-policy' : ''"
         (confirmed)="onConfirmModalConfirmed()" (cancelled)="onConfirmModalCancelled()">
     </app-confirm-modal>
 

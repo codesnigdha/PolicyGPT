@@ -65,6 +65,9 @@ export class CitizenLayoutComponent implements OnInit {
   // =========================================================
 
   sidebarCollapsed = false;
+  // Closed by default on every screen size so no dimming overlay veil
+  // covers the page after a refresh; the mobile overlay drawer opens
+  // on demand via the hamburger (closed on navigation).
   mobileMenuOpen = false;
   analyticsMenuOpen = false;
 
@@ -166,6 +169,11 @@ export class CitizenLayoutComponent implements OnInit {
   // =========================================================
 
   ngOnInit(): void {
+    // Tablet default: icon-only rail (hamburger expands to the full
+    // sidebar). Desktop loads expanded; mobile uses the overlay drawer.
+    if (window.innerWidth >= 768 && window.innerWidth <= 1100) {
+      this.sidebarCollapsed = true;
+    }
     if (this.isAnalyticsRouteActive()) {
       this.analyticsMenuOpen = true;
     }
