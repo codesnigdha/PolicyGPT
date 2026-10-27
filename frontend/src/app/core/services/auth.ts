@@ -2,6 +2,7 @@ import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import {
   BehaviorSubject,
+  catchError,
   Observable,
   Subject,
   of,
@@ -317,7 +318,9 @@ export class Auth {
             if (err && err.status === 401) {
               this.logout();
             }
-            return of(null as AuthUser);
+            // Return of(null) cast through unknown to preserve the pipe type;
+            // the caller (restoreAuthFactory / subscribe) handles null gracefully.
+            return of(null) as unknown as Observable<AuthUser>;
           }),
           finalize(() => {
             this.currentUserRequest$ = null;
