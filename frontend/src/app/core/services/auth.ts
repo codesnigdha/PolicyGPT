@@ -267,6 +267,11 @@ export class Auth {
    * plus page component on cold navigation) share a single GET /auth/me, and
    * sequential mounts within 30s reuse it instead of re-requesting.
    * Login/register/logout always invalidate.
+   *
+   * Error handling: if /auth/me returns 401 (invalid/expired token),
+   * the invalid token is cleared from localStorage so the user can
+   * re-authenticate, and null is emitted so the UI shows the public
+   * state without breaking.
    */
   private currentUserRequest$: Observable<AuthUser> | null = null;
   private cachedMe: AuthUser | null = null;
@@ -304,6 +309,15 @@ export class Auth {
               this.cachedMe = user;
               this.lastMeAt = Date.now();
             }
+          }),
+          catchError((err) => {
+            // If the backend revokes the session (401), clear the
+            // invalid token from localStorage so the user can log
+            // in again without a stale credential hanging around.
+            if (err && err.status === 401) {
+              this.logout();
+            }
+            return of(null as AuthUser);
           }),
           finalize(() => {
             this.currentUserRequest$ = null;

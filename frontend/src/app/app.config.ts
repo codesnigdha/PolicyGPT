@@ -27,7 +27,9 @@ function restoreAuthFactory(auth: Auth, avatars: AvatarService) {
       return Promise.resolve();
     }
     return firstValueFrom(
-      auth.getCurrentUser().pipe(catchError(() => of(null))),
+      auth.getCurrentUser().pipe(
+        catchError(() => of(null)),
+      ),
     )
       .then((user) => {
         if (user) {
