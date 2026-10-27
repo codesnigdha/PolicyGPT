@@ -9,6 +9,7 @@ import { SavedItemsService } from '../../../core/services/saved-items.service';
 import { SearchHistoryService } from '../../../core/services/search-history.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { Auth } from '../../../core/services/auth';
+import { LoginPromptService } from '../../../core/services/login-prompt.service';
 import { NavigationContextService } from '../../../core/services/navigation-context.service';
 import { SchemeResponse, SchemeListResponse, SchemeFilters } from '../../../core/models/scheme.model';
 import { getStatusLabel, getStatusBadgeClass } from '../../../core/utils/status.utils';
@@ -47,6 +48,7 @@ export class SchemeSearchComponent implements OnInit, OnDestroy {
   private readonly searchHistoryService = inject(SearchHistoryService);
   private readonly toastService = inject(ToastService);
   private readonly auth = inject(Auth);
+  private readonly loginPrompt = inject(LoginPromptService);
   private readonly cdr = inject(ChangeDetectorRef);
 
   private readonly destroy$ = new Subject<void>();
@@ -472,6 +474,11 @@ export class SchemeSearchComponent implements OnInit, OnDestroy {
     const id = Number(scheme.scheme_id);
 
     if (!Number.isFinite(id) || id <= 0) {
+      return;
+    }
+
+    if (this.userRole === "GUEST") {
+      this.loginPrompt.requestLogin("save");
       return;
     }
 

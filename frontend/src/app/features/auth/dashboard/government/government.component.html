@@ -187,7 +187,8 @@
           </div>
 
 
-          <a [routerLink]="scheme.id ? ['/dashboard/government/schemes', scheme.id] : '/dashboard/government/schemes/manage'" class="dash-list__action">
+          <a [routerLink]="scheme.id ? ['/dashboard/government/schemes', scheme.id] : '/dashboard/government/schemes/manage'"
+            class="dash-list__action">
             View Details
           </a>
 
@@ -222,10 +223,10 @@
       <div class="dash-panel__header">
 
         <h2>
-          <a routerLink="/dashboard/government/policies/search" class="dash-panel__header-title-link">Uploaded Policies</a>
+          <a routerLink="/dashboard/government/policies" class="dash-panel__header-title-link">Uploaded Policies</a>
         </h2>
 
-        <a routerLink="/dashboard/government/policies/search" class="dash-panel__link">
+        <a routerLink="/dashboard/government/policies" class="dash-panel__link">
           View All
         </a>
 
@@ -304,7 +305,8 @@
           </div>
 
 
-          <a [routerLink]="policy.id ? ['/dashboard/government/policies', policy.id] : '/dashboard/government/policies/manage'" class="dash-list__action">
+          <a [routerLink]="policy.id ? ['/dashboard/government/policies', policy.id] : '/dashboard/government/policies/manage'"
+            class="dash-list__action">
             View Details
           </a>
 
@@ -317,7 +319,7 @@
       }
 
 
-      <a routerLink="/dashboard/government/policies/search" class="dash-panel__footer-link">
+      <a routerLink="/dashboard/government/policies" class="dash-panel__footer-link">
 
         View All Policies
 

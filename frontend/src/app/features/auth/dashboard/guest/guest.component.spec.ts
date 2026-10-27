@@ -8,8 +8,14 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { GuestComponent } from "./guest.component";
 import { PolicyService } from "../../../../core/services/policy.service";
 import { SchemeService } from "../../../../core/services/scheme.service";
-import { PolicyListResponse, PolicyResponse } from "../../../../core/models/policy.model";
-import { SchemeListResponse, SchemeResponse } from "../../../../core/models/scheme.model";
+import {
+  PolicyListResponse,
+  PolicyResponse,
+} from "../../../../core/models/policy.model";
+import {
+  SchemeListResponse,
+  SchemeResponse,
+} from "../../../../core/models/scheme.model";
 
 describe("GuestComponent", () => {
   let component: GuestComponent;
@@ -120,17 +126,23 @@ describe("GuestComponent", () => {
   });
 
   it("2. should display exact Part 1 & 12 UI text in the search section", () => {
-    const heading = fixture.debugElement.query(By.css(".guest-section-heading h2"));
-    expect(heading.nativeElement.textContent.trim()).toBe("Find Government Policies & Schemes");
+    const heading = fixture.debugElement.query(
+      By.css(".guest-section-heading h2"),
+    );
+    expect(heading.nativeElement.textContent.trim()).toBe(
+      "Find Government Policies & Schemes",
+    );
 
-    const subtitle = fixture.debugElement.query(By.css(".guest-section-heading p"));
+    const subtitle = fixture.debugElement.query(
+      By.css(".guest-section-heading p"),
+    );
     expect(subtitle.nativeElement.textContent.trim()).toBe(
-      "Search for government policies, schemes, benefits and programmes."
+      "Search for government policies, schemes, benefits and programmes.",
     );
 
     const input = fixture.debugElement.query(By.css("input[type='search']"));
     expect(input.nativeElement.getAttribute("placeholder")).toBe(
-      "Search policies, schemes, benefits, education, healthcare..."
+      "Search policies, schemes, benefits, education, healthcare...",
     );
 
     const button = fixture.debugElement.query(By.css(".guest-search__button"));
@@ -179,14 +191,22 @@ describe("GuestComponent", () => {
     queryParamsSubject.next({ q: "health" });
     fixture.detectChanges();
 
-    const resultsSection = fixture.debugElement.query(By.css(".guest-results-section"));
+    const resultsSection = fixture.debugElement.query(
+      By.css(".guest-results-section"),
+    );
     expect(resultsSection).toBeTruthy();
 
-    const resultsMeta = fixture.debugElement.query(By.css(".guest-results-meta h3"));
-    expect(resultsMeta.nativeElement.textContent.trim()).toContain('Results for "health"');
+    const resultsMeta = fixture.debugElement.query(
+      By.css(".guest-results-meta h3"),
+    );
+    expect(resultsMeta.nativeElement.textContent.trim()).toContain(
+      'Results for "health"',
+    );
 
     // Both groups should be rendered
-    const policyCards = fixture.debugElement.queryAll(By.css(".guest-result-card"));
+    const policyCards = fixture.debugElement.queryAll(
+      By.css(".guest-result-card"),
+    );
     expect(policyCards.length).toBe(3); // 2 policies + 1 scheme
   });
 
@@ -202,7 +222,9 @@ describe("GuestComponent", () => {
     fixture.detectChanges();
     let groups = fixture.debugElement.queryAll(By.css(".guest-results-group"));
     expect(groups.length).toBe(1);
-    expect(groups[0].nativeElement.textContent).toContain("Government Policies");
+    expect(groups[0].nativeElement.textContent).toContain(
+      "Government Policies",
+    );
 
     // Switch to 'schemes'
     component.setActiveTab("schemes");
@@ -239,23 +261,37 @@ describe("GuestComponent", () => {
 
   it("9. should preserve guest layout routes for policies and schemes navigation", () => {
     component.goToPolicies();
-    expect(mockRouter.navigate).toHaveBeenCalledWith(["/dashboard/guest/policies/search"]);
+    expect(mockRouter.navigate).toHaveBeenCalledWith([
+      "/dashboard/guest/policies",
+    ]);
 
     component.goToSchemes();
-    expect(mockRouter.navigate).toHaveBeenCalledWith(["/dashboard/guest/schemes"]);
+    expect(mockRouter.navigate).toHaveBeenCalledWith([
+      "/dashboard/guest/schemes",
+    ]);
   });
 
   it("10. should navigate to guest details routes when viewPolicy and viewScheme are called", () => {
     component.viewPolicy(1);
-    expect(mockRouter.navigate).toHaveBeenCalledWith(["/dashboard/guest/policies", 1]);
+    expect(mockRouter.navigate).toHaveBeenCalledWith([
+      "/dashboard/guest/policies",
+      1,
+    ]);
 
     component.viewScheme(10);
-    expect(mockRouter.navigate).toHaveBeenCalledWith(["/dashboard/guest/schemes", 10]);
+    expect(mockRouter.navigate).toHaveBeenCalledWith([
+      "/dashboard/guest/schemes",
+      10,
+    ]);
   });
 
   it("11. should display empty state when 0 results are returned", () => {
-    mockPolicyService.getPolicies.mockReturnValue(of({ policies: [], total: 0, page: 1, pages: 1, limit: 6 }));
-    mockSchemeService.getSchemes.mockReturnValue(of({ schemes: [], total: 0, page: 1, pages: 1, limit: 6 }));
+    mockPolicyService.getPolicies.mockReturnValue(
+      of({ policies: [], total: 0, page: 1, pages: 1, limit: 6 }),
+    );
+    mockSchemeService.getSchemes.mockReturnValue(
+      of({ schemes: [], total: 0, page: 1, pages: 1, limit: 6 }),
+    );
 
     queryParamsSubject.next({ q: "nonexistentterm" });
     fixture.detectChanges();
@@ -263,14 +299,20 @@ describe("GuestComponent", () => {
     expect(component.totalPolicies).toBe(0);
     expect(component.totalSchemes).toBe(0);
 
-    const emptyState = fixture.debugElement.query(By.css(".guest-search-empty"));
+    const emptyState = fixture.debugElement.query(
+      By.css(".guest-search-empty"),
+    );
     expect(emptyState).toBeTruthy();
     expect(emptyState.nativeElement.textContent).toContain("No Results Found");
   });
 
   it("12. should handle API errors gracefully", () => {
-    mockPolicyService.getPolicies.mockReturnValue(throwError(() => new Error("API Failure")));
-    mockSchemeService.getSchemes.mockReturnValue(throwError(() => new Error("API Failure")));
+    mockPolicyService.getPolicies.mockReturnValue(
+      throwError(() => new Error("API Failure")),
+    );
+    mockSchemeService.getSchemes.mockReturnValue(
+      throwError(() => new Error("API Failure")),
+    );
 
     queryParamsSubject.next({ q: "failquery" });
     fixture.detectChanges();

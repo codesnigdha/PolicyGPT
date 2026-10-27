@@ -95,7 +95,7 @@ export class CitizenLayoutComponent implements OnInit {
     {
       label: "Search Policies",
       icon: "policy",
-      route: "/dashboard/citizen/policies/search",
+      route: "/dashboard/citizen/policies",
     },
 
     {

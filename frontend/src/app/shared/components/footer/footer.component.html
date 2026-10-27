@@ -63,30 +63,26 @@
         @if (isGuestUser()) {
         <ul class="col-links">
           <li>
-            <a routerLink="/dashboard/guest/policies/search"
-              [class.highlight-link]="isFooterSectionActive('policies')">
+            <a routerLink="/dashboard/guest/policies" [class.highlight-link]="isFooterSectionActive('policies')">
               <span class="material-icons bullet-icon">chevron_right</span>
               <span>Search Policies</span>
             </a>
           </li>
           <li>
-            <a routerLink="/dashboard/guest/schemes"
-              [class.highlight-link]="isFooterSectionActive('schemes')">
+            <a routerLink="/dashboard/guest/schemes" [class.highlight-link]="isFooterSectionActive('schemes')">
               <span class="material-icons bullet-icon">chevron_right</span>
               <span>Search Public Schemes</span>
             </a>
           </li>
           <li>
-            <button type="button" class="col-link-button"
-              [class.highlight-link]="isFooterSectionActive('eligibility')"
+            <button type="button" class="col-link-button" [class.highlight-link]="isFooterSectionActive('eligibility')"
               (click)="promptLogin('Eligibility Checker')">
               <span class="material-icons bullet-icon">chevron_right</span>
               <span>Eligibility Checker</span>
             </button>
           </li>
           <li>
-            <button type="button" class="col-link-button"
-              [class.highlight-link]="isFooterSectionActive('compare')"
+            <button type="button" class="col-link-button" [class.highlight-link]="isFooterSectionActive('compare')"
               (click)="promptLogin('Compare')">
               <span class="material-icons bullet-icon">chevron_right</span>
               <span>Compare Policies & Schemes</span>
@@ -97,8 +93,7 @@
         <ul class="col-links">
           @for (link of getServiceLinks(); track link.label) {
           <li>
-            <a [routerLink]="link.route"
-              [class.highlight-link]="isFooterSectionActive(...link.sections)">
+            <a [routerLink]="link.route" [class.highlight-link]="isFooterSectionActive(...link.sections)">
               <span class="material-icons bullet-icon">chevron_right</span>
               <span>{{ link.label }}</span>
             </a>
@@ -114,23 +109,20 @@
         @if (isGuestUser()) {
         <ul class="col-links">
           <li>
-            <button type="button" class="col-link-button"
-              [class.highlight-link]="isFooterSectionActive('feedback')"
+            <button type="button" class="col-link-button" [class.highlight-link]="isFooterSectionActive('feedback')"
               (click)="promptLogin('Feedback')">
               <span class="material-icons bullet-icon">rate_review</span>
               <span>Submit Grievance / Feedback</span>
             </button>
           </li>
           <li>
-            <a routerLink="/dashboard/guest/faqs"
-              [class.highlight-link]="isFooterSectionActive('faqs')">
+            <a routerLink="/dashboard/guest/faqs" [class.highlight-link]="isFooterSectionActive('faqs')">
               <span class="material-icons bullet-icon">help_outline</span>
               <span>Frequently Asked Questions</span>
             </a>
           </li>
           <li>
-            <a routerLink="/dashboard/guest/support"
-              [class.highlight-link]="isFooterSectionActive('support')">
+            <a routerLink="/dashboard/guest/support" [class.highlight-link]="isFooterSectionActive('support')">
               <span class="material-icons bullet-icon">support_agent</span>
               <span>Public Help Information</span>
             </a>
@@ -146,8 +138,7 @@
         <ul class="col-links">
           @for (link of getHelpLinks(); track link.label) {
           <li>
-            <a [routerLink]="link.route"
-              [class.highlight-link]="isFooterSectionActive(...link.sections)">
+            <a [routerLink]="link.route" [class.highlight-link]="isFooterSectionActive(...link.sections)">
               <span class="material-icons bullet-icon">{{ link.icon }}</span>
               <span>{{ link.label }}</span>
             </a>
@@ -202,14 +193,12 @@
       </div>
 
       <nav class="bottom-nav" aria-label="Legal and Policy links">
-        <a routerLink="/privacy"
-          [class.bottom-nav--active]="isFooterSectionActive('privacy')">Privacy Policy</a>
+        <a routerLink="/privacy" [class.bottom-nav--active]="isFooterSectionActive('privacy')">Privacy Policy</a>
         <span class="divider">&bull;</span>
-        <a routerLink="/terms"
-          [class.bottom-nav--active]="isFooterSectionActive('terms')">Terms of Service</a>
+        <a routerLink="/terms" [class.bottom-nav--active]="isFooterSectionActive('terms')">Terms of Service</a>
         <span class="divider">&bull;</span>
-        <a [routerLink]="getFaqRoute()"
-          [class.bottom-nav--active]="isFooterSectionActive('faqs', 'support')">Help & FAQs</a>
+        <a [routerLink]="getFaqRoute()" [class.bottom-nav--active]="isFooterSectionActive('faqs', 'support')">Help &
+          FAQs</a>
       </nav>
     </div>
   </div>

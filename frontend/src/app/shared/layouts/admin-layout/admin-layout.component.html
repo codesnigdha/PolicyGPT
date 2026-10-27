@@ -60,7 +60,7 @@
 
             <div id="admin-policies-submenu" class="dash-nav__submenu" aria-label="Policies management">
 
-                <a class="dash-nav__submenu-item" routerLink="/dashboard/admin/policies/search"
+                <a class="dash-nav__submenu-item" routerLink="/dashboard/admin/policies"
                     routerLinkActive="dash-nav__submenu-item--active" [routerLinkActiveOptions]="{ exact: true }"
                     (click)="closeMobileMenu()">
                     <span class="material-icons">
@@ -341,8 +341,7 @@
 
                 <a class="dash-nav__item" routerLink="/dashboard/admin/support-analytics"
                     routerLinkActive="dash-nav__submenu-item--active" [routerLinkActiveOptions]="{ exact: true }"
-                    (click)="closeMobileMenu()"
-                    [attr.title]="sidebarCollapsed ? 'Support Analytics' : null">
+                    (click)="closeMobileMenu()" [attr.title]="sidebarCollapsed ? 'Support Analytics' : null">
                     <span class="material-icons">
                         insights
                     </span>
@@ -525,7 +524,8 @@
         <!-- =======================================================
          TOPBAR (shared)
          ======================================================= -->
-        <app-topbar [showMenuToggle]="true" [sidebarCollapsed]="sidebarCollapsed" (menuToggle)="toggleSidebar()" (logoClick)="closeUsersMenu(); closeMobileMenu()"></app-topbar>
+        <app-topbar [showMenuToggle]="true" [sidebarCollapsed]="sidebarCollapsed" (menuToggle)="toggleSidebar()"
+            (logoClick)="closeUsersMenu(); closeMobileMenu()"></app-topbar>
 
 
         <!-- =======================================================

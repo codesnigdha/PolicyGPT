@@ -1,4 +1,10 @@
-import { Component, DestroyRef, HostListener, OnInit, inject } from "@angular/core";
+import {
+  Component,
+  DestroyRef,
+  HostListener,
+  OnInit,
+  inject,
+} from "@angular/core";
 
 import { CommonModule } from "@angular/common";
 
@@ -92,7 +98,7 @@ export class ResearcherLayoutComponent implements OnInit {
     {
       label: "Search Policies",
       icon: "policy",
-      route: "/dashboard/researcher/policies/search",
+      route: "/dashboard/researcher/policies",
     },
 
     {
@@ -185,7 +191,9 @@ export class ResearcherLayoutComponent implements OnInit {
     // visible submenu reflects the current route instead of stale state.
     this.router.events
       .pipe(
-        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        filter(
+          (event): event is NavigationEnd => event instanceof NavigationEnd,
+        ),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe(() => {

@@ -13,6 +13,7 @@ import { ToastService } from "../../../core/services/toast.service";
 import { PolicyService } from "../../../core/services/policy.service";
 import { SavedItemsService } from "../../../core/services/saved-items.service";
 import { Auth } from "../../../core/services/auth";
+import { LoginPromptService } from "../../../core/services/login-prompt.service";
 import { PermissionService } from "../../../core/services/permission.service";
 import {
   PolicyDocumentResponse,
@@ -76,6 +77,7 @@ export class PolicyDetailsComponent implements OnInit {
   private readonly policyService = inject(PolicyService);
   private readonly savedItemsService = inject(SavedItemsService);
   private readonly auth = inject(Auth);
+  private readonly loginPrompt = inject(LoginPromptService);
   private readonly permissions = inject(PermissionService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly toastService = inject(ToastService);
@@ -640,10 +642,17 @@ export class PolicyDetailsComponent implements OnInit {
     if (!Number.isFinite(id) || id <= 0) {
       return;
     }
-    if (!this.canUseSavedItems && (this.isAdmin || this.isGov)) {
+
+    if (this.userRole === "GUEST") {
+      this.loginPrompt.requestLogin("save");
+      return;
+    }
+
+    if (!this.canUseSavedItems) {
       this.toggleLocalBookmark(id);
       return;
     }
+
     this.bookmarkLoading = true;
     if (!this.bookmarked) {
       this.savedItemsService.savePolicy(id).subscribe({

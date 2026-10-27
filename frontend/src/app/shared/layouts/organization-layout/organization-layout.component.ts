@@ -92,7 +92,7 @@ export class OrganizationLayoutComponent implements OnInit {
     {
       label: "Search Policies",
       icon: "policy",
-      route: "/dashboard/organization/policies/search",
+      route: "/dashboard/organization/policies",
     },
 
     {
@@ -176,7 +176,9 @@ export class OrganizationLayoutComponent implements OnInit {
     // reopened or a relevant route change occurs.
     this.router.events
       .pipe(
-        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        filter(
+          (event): event is NavigationEnd => event instanceof NavigationEnd,
+        ),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe(() => {

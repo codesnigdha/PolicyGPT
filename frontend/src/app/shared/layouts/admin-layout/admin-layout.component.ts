@@ -38,11 +38,7 @@ export interface AdminNavItem {
 
 /** Expandable sidebar groups sharing one accordion toggle. */
 export type AdminMenuGroup =
-  | 'users'
-  | 'policies'
-  | 'schemes'
-  | 'analytics'
-  | 'support';
+  "users" | "policies" | "schemes" | "analytics" | "support";
 
 // =========================================================
 // COMPONENT
@@ -124,9 +120,9 @@ export class AdminLayoutComponent implements OnInit {
     },
 
     {
-  label: "Analytics",
-  route: "/dashboard/admin/analytics",
-  icon: "analytics",
+      label: "Analytics",
+      route: "/dashboard/admin/analytics",
+      icon: "analytics",
     },
 
     {
@@ -151,9 +147,12 @@ export class AdminLayoutComponent implements OnInit {
    * Must match the first child link rendered for each group so the
    * URL, the highlighted child, and the expanded parent always agree.
    */
-  private static readonly GROUP_FIRST_CHILD: Record<'analytics' | 'support', string> = {
-    analytics: '/dashboard/admin/analytics',
-    support: '/dashboard/admin/feedback',
+  private static readonly GROUP_FIRST_CHILD: Record<
+    "analytics" | "support",
+    string
+  > = {
+    analytics: "/dashboard/admin/analytics",
+    support: "/dashboard/admin/feedback",
   };
 
   // =======================================================
@@ -186,7 +185,9 @@ export class AdminLayoutComponent implements OnInit {
     // persists until a relevant route change re-expands it.
     this.router.events
       .pipe(
-        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        filter(
+          (event): event is NavigationEnd => event instanceof NavigationEnd,
+        ),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe(() => this.syncMenusWithRoute());
@@ -283,20 +284,20 @@ export class AdminLayoutComponent implements OnInit {
     }
 
     const next =
-      group === 'users'
+      group === "users"
         ? !this.usersMenuOpen
-        : group === 'policies'
+        : group === "policies"
           ? !this.policiesMenuOpen
-          : group === 'schemes'
+          : group === "schemes"
             ? !this.schemesMenuOpen
-            : group === 'analytics'
+            : group === "analytics"
               ? !this.analyticsMenuOpen
               : !this.supportMenuOpen;
-    this.usersMenuOpen = group === 'users' ? next : false;
-    this.policiesMenuOpen = group === 'policies' ? next : false;
-    this.schemesMenuOpen = group === 'schemes' ? next : false;
-    this.analyticsMenuOpen = group === 'analytics' ? next : false;
-    this.supportMenuOpen = group === 'support' ? next : false;
+    this.usersMenuOpen = group === "users" ? next : false;
+    this.policiesMenuOpen = group === "policies" ? next : false;
+    this.schemesMenuOpen = group === "schemes" ? next : false;
+    this.analyticsMenuOpen = group === "analytics" ? next : false;
+    this.supportMenuOpen = group === "support" ? next : false;
   }
 
   onUsersNavClick(event?: MouseEvent): void {
@@ -327,7 +328,7 @@ export class AdminLayoutComponent implements OnInit {
   }
 
   toggleUsersMenu(): void {
-    this.toggleGroup('users');
+    this.toggleGroup("users");
   }
 
   closeUsersMenu(): void {
@@ -336,7 +337,7 @@ export class AdminLayoutComponent implements OnInit {
 
   onPoliciesNavClick(event?: MouseEvent): void {
     const target = event?.target as HTMLElement | undefined;
-    if (target?.closest('.dash-nav__chevron')) {
+    if (target?.closest(".dash-nav__chevron")) {
       event?.preventDefault();
       event?.stopPropagation();
       this.togglePoliciesMenu();
@@ -352,7 +353,7 @@ export class AdminLayoutComponent implements OnInit {
     this.analyticsMenuOpen = false;
     this.supportMenuOpen = false;
     this.closeMobileMenu();
-    this.router.navigate(['/dashboard/admin/policies/search']);
+    this.router.navigate(["/dashboard/admin/policies"]);
   }
 
   togglePoliciesMenuOnly(event: Event): void {
@@ -362,7 +363,7 @@ export class AdminLayoutComponent implements OnInit {
   }
 
   togglePoliciesMenu(): void {
-    this.toggleGroup('policies');
+    this.toggleGroup("policies");
   }
 
   closePoliciesMenu(): void {
@@ -371,7 +372,7 @@ export class AdminLayoutComponent implements OnInit {
 
   onSchemesNavClick(event?: MouseEvent): void {
     const target = event?.target as HTMLElement | undefined;
-    if (target?.closest('.dash-nav__chevron')) {
+    if (target?.closest(".dash-nav__chevron")) {
       event?.preventDefault();
       event?.stopPropagation();
       this.toggleSchemesMenu();
@@ -387,7 +388,7 @@ export class AdminLayoutComponent implements OnInit {
     this.analyticsMenuOpen = false;
     this.supportMenuOpen = false;
     this.closeMobileMenu();
-    this.router.navigate(['/dashboard/admin/schemes']);
+    this.router.navigate(["/dashboard/admin/schemes"]);
   }
 
   toggleSchemesMenuOnly(event: Event): void {
@@ -397,7 +398,7 @@ export class AdminLayoutComponent implements OnInit {
   }
 
   toggleSchemesMenu(): void {
-    this.toggleGroup('schemes');
+    this.toggleGroup("schemes");
   }
 
   closeSchemesMenu(): void {
@@ -406,15 +407,15 @@ export class AdminLayoutComponent implements OnInit {
 
   onAnalyticsNavClick(event?: MouseEvent): void {
     const target = event?.target as HTMLElement | undefined;
-    if (target?.closest('.dash-nav__chevron')) {
+    if (target?.closest(".dash-nav__chevron")) {
       event?.preventDefault();
       event?.stopPropagation();
       this.toggleAnalyticsMenu();
       return;
     }
 
-    this.openGroup('analytics');
-  };
+    this.openGroup("analytics");
+  }
 
   toggleAnalyticsMenuOnly(event: Event): void {
     event.preventDefault();
@@ -423,7 +424,7 @@ export class AdminLayoutComponent implements OnInit {
   }
 
   toggleAnalyticsMenu(): void {
-    this.toggleGroup('analytics');
+    this.toggleGroup("analytics");
   }
 
   closeAnalyticsMenu(): void {
@@ -440,7 +441,7 @@ export class AdminLayoutComponent implements OnInit {
     }
 
     // Parent toggles/expands via openGroup — it never navigates elsewhere.
-    this.openGroup('support');
+    this.openGroup("support");
   }
 
   /**
@@ -453,13 +454,13 @@ export class AdminLayoutComponent implements OnInit {
    * Chevron clicks keep the existing toggle-only handlers, and child
    * links navigate normally without touching these flags.
    */
-  private openGroup(group: 'analytics' | 'support'): void {
+  private openGroup(group: "analytics" | "support"): void {
     if (this.sidebarCollapsed) {
       this.sidebarCollapsed = false;
     }
 
     const expanded =
-      group === 'analytics'
+      group === "analytics"
         ? this.analyticsMenuOpen || this.isAnalyticsRouteActive()
         : this.supportMenuOpen || this.isSupportRouteActive();
     this.closeAllSubmenus();
@@ -468,7 +469,7 @@ export class AdminLayoutComponent implements OnInit {
       return;
     }
 
-    if (group === 'analytics') {
+    if (group === "analytics") {
       this.analyticsMenuOpen = true;
     } else {
       this.supportMenuOpen = true;
@@ -484,7 +485,7 @@ export class AdminLayoutComponent implements OnInit {
   }
 
   toggleSupportMenu(): void {
-    this.toggleGroup('support');
+    this.toggleGroup("support");
   }
 
   closeSupportMenu(): void {

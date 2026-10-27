@@ -1,4 +1,10 @@
-import { Component, DestroyRef, HostListener, OnInit, inject } from "@angular/core";
+import {
+  Component,
+  DestroyRef,
+  HostListener,
+  OnInit,
+  inject,
+} from "@angular/core";
 
 import { CommonModule } from "@angular/common";
 
@@ -74,8 +80,8 @@ export class GovernmentLayoutComponent implements OnInit {
    * parent-label click (mirrors the admin layout's GROUP_FIRST_CHILD
    * convention: expand once + navigate once, collapse when expanded).
    */
-  private static readonly GROUP_FIRST_CHILD: Record<'analytics', string> = {
-    analytics: '/dashboard/government/analytics',
+  private static readonly GROUP_FIRST_CHILD: Record<"analytics", string> = {
+    analytics: "/dashboard/government/analytics",
   };
 
   // =======================================================
@@ -155,7 +161,9 @@ export class GovernmentLayoutComponent implements OnInit {
     // depends only on these flags.
     this.router.events
       .pipe(
-        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        filter(
+          (event): event is NavigationEnd => event instanceof NavigationEnd,
+        ),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe(() => this.syncMenusWithRoute());
@@ -213,7 +221,7 @@ export class GovernmentLayoutComponent implements OnInit {
 
   onPoliciesNavClick(event?: MouseEvent): void {
     const target = event?.target as HTMLElement | undefined;
-    if (target?.closest('.dash-nav__chevron')) {
+    if (target?.closest(".dash-nav__chevron")) {
       event?.preventDefault();
       event?.stopPropagation();
       this.togglePoliciesMenu();
@@ -227,7 +235,7 @@ export class GovernmentLayoutComponent implements OnInit {
     this.schemesMenuOpen = false;
     this.analyticsMenuOpen = false;
     this.closeMobileMenu();
-    this.router.navigate(['/dashboard/government/policies/search']);
+    this.router.navigate(["/dashboard/government/policies"]);
   }
 
   togglePoliciesMenuOnly(event: Event): void {
@@ -237,7 +245,7 @@ export class GovernmentLayoutComponent implements OnInit {
   }
 
   togglePoliciesMenu(): void {
-    this.toggleGroup('policies');
+    this.toggleGroup("policies");
   }
 
   /**
@@ -246,20 +254,20 @@ export class GovernmentLayoutComponent implements OnInit {
    * collapsing works even while a child route is active, because
    * submenu visibility depends only on these flags.
    */
-  toggleGroup(group: 'policies' | 'schemes' | 'analytics'): void {
+  toggleGroup(group: "policies" | "schemes" | "analytics"): void {
     if (this.sidebarCollapsed) {
       this.sidebarCollapsed = false;
     }
 
     const next =
-      group === 'policies'
+      group === "policies"
         ? !this.policiesMenuOpen
-        : group === 'schemes'
+        : group === "schemes"
           ? !this.schemesMenuOpen
           : !this.analyticsMenuOpen;
-    this.policiesMenuOpen = group === 'policies' ? next : false;
-    this.schemesMenuOpen = group === 'schemes' ? next : false;
-    this.analyticsMenuOpen = group === 'analytics' ? next : false;
+    this.policiesMenuOpen = group === "policies" ? next : false;
+    this.schemesMenuOpen = group === "schemes" ? next : false;
+    this.analyticsMenuOpen = group === "analytics" ? next : false;
   }
 
   closePoliciesMenu(): void {
@@ -268,7 +276,7 @@ export class GovernmentLayoutComponent implements OnInit {
 
   onSchemesNavClick(event?: MouseEvent): void {
     const target = event?.target as HTMLElement | undefined;
-    if (target?.closest('.dash-nav__chevron')) {
+    if (target?.closest(".dash-nav__chevron")) {
       event?.preventDefault();
       event?.stopPropagation();
       this.toggleSchemesMenu();
@@ -282,7 +290,7 @@ export class GovernmentLayoutComponent implements OnInit {
     this.policiesMenuOpen = false;
     this.analyticsMenuOpen = false;
     this.closeMobileMenu();
-    this.router.navigate(['/dashboard/government/schemes']);
+    this.router.navigate(["/dashboard/government/schemes"]);
   }
 
   toggleSchemesMenuOnly(event: Event): void {
@@ -292,7 +300,7 @@ export class GovernmentLayoutComponent implements OnInit {
   }
 
   toggleSchemesMenu(): void {
-    this.toggleGroup('schemes');
+    this.toggleGroup("schemes");
   }
 
   closeSchemesMenu(): void {
@@ -301,7 +309,7 @@ export class GovernmentLayoutComponent implements OnInit {
 
   onAnalyticsNavClick(event?: MouseEvent): void {
     const target = event?.target as HTMLElement | undefined;
-    if (target?.closest('.dash-nav__chevron')) {
+    if (target?.closest(".dash-nav__chevron")) {
       event?.preventDefault();
       event?.stopPropagation();
       this.toggleAnalyticsMenu();
@@ -311,7 +319,7 @@ export class GovernmentLayoutComponent implements OnInit {
     // Parent label follows the shared expandable-group convention:
     // expand once + navigate once to the first child; collapse when
     // already expanded.
-    this.openGroup('analytics');
+    this.openGroup("analytics");
   }
 
   toggleAnalyticsMenuOnly(event: Event): void {
@@ -321,7 +329,7 @@ export class GovernmentLayoutComponent implements OnInit {
   }
 
   toggleAnalyticsMenu(): void {
-    this.toggleGroup('analytics');
+    this.toggleGroup("analytics");
   }
 
   closeAnalyticsMenu(): void {
@@ -339,13 +347,12 @@ export class GovernmentLayoutComponent implements OnInit {
    * Chevron clicks keep the existing toggle-only handlers, and child
    * links navigate normally without touching these flags.
    */
-  private openGroup(group: 'analytics'): void {
+  private openGroup(group: "analytics"): void {
     if (this.sidebarCollapsed) {
       this.sidebarCollapsed = false;
     }
 
-    const expanded =
-      this.analyticsMenuOpen || this.isAnalyticsRouteActive();
+    const expanded = this.analyticsMenuOpen || this.isAnalyticsRouteActive();
     this.closeAllSubmenus();
     if (expanded) {
       this.closeMobileMenu();
@@ -354,7 +361,9 @@ export class GovernmentLayoutComponent implements OnInit {
 
     this.analyticsMenuOpen = true;
     this.closeMobileMenu();
-    void this.router.navigate([GovernmentLayoutComponent.GROUP_FIRST_CHILD[group]]);
+    void this.router.navigate([
+      GovernmentLayoutComponent.GROUP_FIRST_CHILD[group],
+    ]);
   }
 
   closeAllSubmenus(): void {

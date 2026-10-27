@@ -16,6 +16,7 @@ import { SavedItemsService } from "../../../core/services/saved-items.service";
 import { SearchHistoryService } from "../../../core/services/search-history.service";
 import { ToastService } from "../../../core/services/toast.service";
 import { Auth } from "../../../core/services/auth";
+import { LoginPromptService } from "../../../core/services/login-prompt.service";
 import { NavigationContextService } from "../../../core/services/navigation-context.service";
 import { visiblePageWindow } from "../../../core/utils/pagination.util";
 
@@ -68,6 +69,7 @@ export class PolicySearchComponent implements OnInit, OnDestroy {
   private readonly toastService = inject(ToastService);
 
   private readonly auth = inject(Auth);
+  private readonly loginPrompt = inject(LoginPromptService);
 
   private readonly cdr = inject(ChangeDetectorRef);
 
@@ -749,6 +751,11 @@ export class PolicySearchComponent implements OnInit, OnDestroy {
     const id = Number(policy.policy_id);
 
     if (!Number.isFinite(id) || id <= 0) {
+      return;
+    }
+
+    if (this.userRole === "GUEST") {
+      this.loginPrompt.requestLogin("save");
       return;
     }
 

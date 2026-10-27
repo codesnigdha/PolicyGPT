@@ -159,7 +159,7 @@ export class TopbarComponent implements OnInit, OnDestroy {
     {
       icon: "policy",
       label: "Policy",
-      route: "/dashboard/guest/policies/search",
+      route: "/dashboard/guest/policies",
       exact: false,
     },
     {

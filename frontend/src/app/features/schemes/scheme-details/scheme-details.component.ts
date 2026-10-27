@@ -13,6 +13,7 @@ import { SchemeService, Scheme } from "../../../core/services/scheme.service";
 import { SavedItemsService } from "../../../core/services/saved-items.service";
 import { ToastService } from "../../../core/services/toast.service";
 import { Auth } from "../../../core/services/auth";
+import { LoginPromptService } from "../../../core/services/login-prompt.service";
 import { PermissionService } from "../../../core/services/permission.service";
 import { ConfirmModalComponent } from "../../../shared/components/confirm-modal/confirm-modal.component";
 import { LinkifiedTextComponent } from "../../../shared/components/linkified-text/linkified-text.component";
@@ -73,6 +74,7 @@ export class SchemeDetailsComponent implements OnInit {
   private readonly savedItemsService = inject(SavedItemsService);
   private readonly toastService = inject(ToastService);
   private readonly auth = inject(Auth);
+  private readonly loginPrompt = inject(LoginPromptService);
   private readonly permissions = inject(PermissionService);
   private readonly cdr = inject(ChangeDetectorRef);
 
@@ -1050,7 +1052,12 @@ export class SchemeDetailsComponent implements OnInit {
       return;
     }
 
-    if (!this.canUseSavedItems && (this.isAdmin || this.isGov)) {
+    if (this.userRole === "GUEST") {
+      this.loginPrompt.requestLogin("save");
+      return;
+    }
+
+    if (!this.canUseSavedItems) {
       this.toggleLocalBookmark(id);
       return;
     }

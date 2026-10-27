@@ -12,7 +12,8 @@
     <!-- =========================================================
        TOPBAR
        ========================================================= -->
-    <app-topbar [showMenuToggle]="true" [sidebarCollapsed]="sidebarCollapsed" (menuToggle)="toggleSidebar()" (logoClick)="closeAllSubmenus(); closeMobileMenu()"></app-topbar>
+    <app-topbar [showMenuToggle]="true" [sidebarCollapsed]="sidebarCollapsed" (menuToggle)="toggleSidebar()"
+        (logoClick)="closeAllSubmenus(); closeMobileMenu()"></app-topbar>
 
 
     <!-- =========================================================
@@ -55,7 +56,7 @@
             <!-- POLICIES SUBMENU -->
             @if (policiesMenuOpen && !sidebarCollapsed) {
             <div id="gov-policies-submenu" class="dash-nav__submenu" aria-label="Policies management">
-                <a class="dash-nav__submenu-item" routerLink="/dashboard/government/policies/search"
+                <a class="dash-nav__submenu-item" routerLink="/dashboard/government/policies"
                     routerLinkActive="dash-nav__submenu-item--active" [routerLinkActiveOptions]="{ exact: false }"
                     (click)="closeMobileMenu()">
                     <span class="material-icons">

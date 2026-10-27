@@ -234,11 +234,11 @@ export class GuestComponent implements OnInit, OnDestroy {
   goToPolicies(): void {
     const q = (this.activeSearchTerm || this.searchQuery || "").trim();
     if (q) {
-      this.router.navigate(["/dashboard/guest/policies/search"], {
+      this.router.navigate(["/dashboard/guest/policies"], {
         queryParams: { q },
       });
     } else {
-      this.router.navigate(["/dashboard/guest/policies/search"]);
+      this.router.navigate(["/dashboard/guest/policies"]);
     }
   }
 

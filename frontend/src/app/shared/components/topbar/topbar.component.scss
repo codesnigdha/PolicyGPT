@@ -810,6 +810,12 @@ input {
   color: $topbar-white;
 }
 
+.topbar__login-modal-signup {
+  border: 1px solid $topbar-accent;
+  background: $topbar-accent;
+  color: $topbar-white;
+}
+
 /* =========================================================
    RESPONSIVE
    Zoom changes effective viewport width, so these are plain

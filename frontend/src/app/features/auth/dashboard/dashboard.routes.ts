@@ -49,7 +49,7 @@ export const DASHBOARD_ROUTES: Routes = [
       },
 
       // POLICIES SEARCH (ALIAS)
-      // /dashboard/organization/policies/search
+      // /dashboard/organization/policies
       {
         path: "policies/search",
 
@@ -390,7 +390,7 @@ export const DASHBOARD_ROUTES: Routes = [
       },
 
       // POLICIES SEARCH (ALIAS)
-      // /dashboard/citizen/policies/search
+      // /dashboard/citizen/policies
       {
         path: "policies/search",
 
@@ -1296,7 +1296,7 @@ export const DASHBOARD_ROUTES: Routes = [
       },
 
       // POLICIES (SEARCH/VIEW ALIAS)
-      // /dashboard/admin/policies/search
+      // /dashboard/admin/policies
       {
         path: "policies/search",
 

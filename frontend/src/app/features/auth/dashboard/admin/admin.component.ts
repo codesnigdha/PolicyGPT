@@ -93,7 +93,7 @@ export class AdminComponent implements OnInit {
       sublabel: "Loading...",
       icon: "policy",
       color: "blue",
-      route: "/dashboard/admin/policies/search",
+      route: "/dashboard/admin/policies",
     },
     {
       label: "Total Schemes",
@@ -159,12 +159,20 @@ export class AdminComponent implements OnInit {
 
     this.analyticsService.getDashboardAnalytics().subscribe({
       next: (data: any) => {
-        const totalPolicies = data?.total_policies ?? data?.policies?.total ?? 0;
-        const approvedPolicies = data?.approved_policies ?? data?.policies?.approved ?? 0;
-        const pendingPolicies = data?.pending_policies ?? data?.policies?.pending ?? 0;
+        const totalPolicies =
+          data?.total_policies ?? data?.policies?.total ?? 0;
+        const approvedPolicies =
+          data?.approved_policies ?? data?.policies?.approved ?? 0;
+        const pendingPolicies =
+          data?.pending_policies ?? data?.policies?.pending ?? 0;
         const totalSchemes = data?.total_schemes ?? data?.schemes?.total ?? 0;
-        const activeSchemes = data?.active_schemes ?? data?.approved_schemes ?? data?.schemes?.approved ?? 0;
-        const pendingSchemes = data?.pending_schemes ?? data?.schemes?.pending ?? 0;
+        const activeSchemes =
+          data?.active_schemes ??
+          data?.approved_schemes ??
+          data?.schemes?.approved ??
+          0;
+        const pendingSchemes =
+          data?.pending_schemes ?? data?.schemes?.pending ?? 0;
         const totalUsers = data?.total_users ?? data?.users?.total ?? 0;
         const pendingAll = pendingPolicies + pendingSchemes;
 
@@ -175,7 +183,7 @@ export class AdminComponent implements OnInit {
             sublabel: `${approvedPolicies} approved, ${pendingPolicies} pending`,
             icon: "policy",
             color: "blue",
-            route: "/dashboard/admin/policies/search",
+            route: "/dashboard/admin/policies",
           },
           {
             label: "Total Schemes",
