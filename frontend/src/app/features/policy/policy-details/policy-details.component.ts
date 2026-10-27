@@ -500,11 +500,15 @@ export class PolicyDetailsComponent implements OnInit {
       next: (doc) => {
         this.uploadedDocument = doc;
         this.uploadedDocumentLoading = false;
+        if (!doc) {
+          this.showToast("The uploaded document is not available.", "info");
+        }
         this.cdr.detectChanges();
       },
       error: () => {
         this.uploadedDocument = null;
         this.uploadedDocumentLoading = false;
+        this.showToast("Could not load the policy document. Please try again.", "error");
         this.cdr.detectChanges();
       },
     });
