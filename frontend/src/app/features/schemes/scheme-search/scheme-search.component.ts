@@ -592,6 +592,10 @@ export class SchemeSearchComponent implements OnInit, OnDestroy {
   }
 
   private loadBookmarks(): void {
+    if (this.auth.isGuest()) {
+      this.bookmarkedIds.set(new Set());
+      return;
+    }
     if (!this.canUseSavedItems) {
       this.loadLocalBookmarks();
       return;

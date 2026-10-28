@@ -248,6 +248,13 @@ export class SettingsComponent implements OnInit {
 
   private loadSavedCounts(): void {
     this.savedLoading = true;
+    if (this.auth.isGuest()) {
+      this.savedPolicyCount = 0;
+      this.savedSchemeCount = 0;
+      this.savedLoading = false;
+      this.cdr.markForCheck();
+      return;
+    }
     forkJoin({
       policies: this.savedItemsService
         .getSavedPolicies()

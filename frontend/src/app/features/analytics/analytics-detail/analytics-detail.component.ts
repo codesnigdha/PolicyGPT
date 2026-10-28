@@ -224,6 +224,9 @@ export class AnalyticsDetailComponent implements OnInit {
   }
 
   private fetchSaved(): Observable<{ policies: any[]; schemes: any[] }> {
+    if (this.auth.isGuest()) {
+      return of({ policies: [], schemes: [] });
+    }
     return forkJoin({
       policies: this.savedItems
         .getSavedPolicies()

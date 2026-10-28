@@ -647,7 +647,7 @@ export class PolicyDetailsComponent implements OnInit {
       return;
     }
 
-    if (this.userRole === "GUEST") {
+    if (this.auth.isGuest() || this.userRole === "GUEST") {
       this.loginPrompt.requestLogin("save");
       return;
     }
@@ -697,6 +697,14 @@ export class PolicyDetailsComponent implements OnInit {
       this.cdr.detectChanges();
       return;
     }
+
+    if (this.auth.isGuest() || this.userRole === "GUEST") {
+      this.bookmarked = false;
+      this.bookmarkLoading = false;
+      this.cdr.detectChanges();
+      return;
+    }
+
     if (!this.canUseSavedItems && (this.isAdmin || this.isGov)) {
       this.bookmarked = this.getLocalBookmarks().includes(id);
       this.bookmarkLoading = false;

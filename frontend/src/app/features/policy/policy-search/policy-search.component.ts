@@ -813,6 +813,9 @@ export class PolicySearchComponent implements OnInit, OnDestroy {
   }
 
   private loadSavedPolicyState(): void {
+    if (this.auth.isGuest()) {
+      return;
+    }
     if (!this.canUseSavedItems) {
       return;
     }
