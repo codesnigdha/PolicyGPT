@@ -313,6 +313,14 @@ export class RegisterComponent {
 
           console.error("Registration error:", err);
 
+          // Handle HTTP 409 Conflict: duplicate email/phone
+          if (err?.status === 409) {
+            this.errorMessage =
+              "An account with this email or phone number already exists. Please log in or use a different account.";
+            return;
+          }
+
+          // Generic error fallback
           this.errorMessage =
             err?.error?.detail ||
             err?.error?.message ||
