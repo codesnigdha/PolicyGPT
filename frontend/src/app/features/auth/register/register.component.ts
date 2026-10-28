@@ -154,7 +154,13 @@ export class RegisterComponent {
           ],
         ],
 
-        confirmPassword: ["", Validators.required],
+        confirmPassword: [
+          "",
+          [
+            Validators.required,
+            this.passwordStrength.bind(this),
+          ],
+        ],
 
         role: ["", Validators.required],
 
@@ -210,7 +216,7 @@ export class RegisterComponent {
       hasSpecial,
     ].filter(Boolean).length;
 
-    return typeCount >= 3
+    return typeCount === 4
       ? null
       : {
           passwordStrength: true,
