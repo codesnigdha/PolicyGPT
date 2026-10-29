@@ -16,6 +16,25 @@
                 policy administration workflow.
             </p>
         </div>
+
+        <!-- Desktop: header action buttons (shown via CSS media query) -->
+        <div class="header-actions">
+            <button type="button" class="secondary-header-action deleted-action"
+                *ngIf="isAdmin"
+                (click)="$event.stopPropagation(); openDeletedModal()">
+                <span class="material-icons">delete_sweep</span>
+                View Deleted Policies
+            </button>
+            <button type="button" class="secondary-header-action draft-action"
+                (click)="$event.stopPropagation(); openDraftsModal()">
+                <span class="material-icons">edit_note</span>
+                View Draft Policies
+            </button>
+            <button type="button" class="primary-action" (click)="$event.stopPropagation(); addNewPolicy()">
+                <span class="material-icons">add</span>
+                Add New Policy
+            </button>
+        </div>
     </header>
 
 

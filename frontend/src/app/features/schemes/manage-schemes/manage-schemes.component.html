@@ -16,6 +16,24 @@
                 scheme administration workflow.
             </p>
         </div>
+
+        <div class="header-actions">
+            <button type="button" class="secondary-header-action deleted-action"
+                *ngIf="isAdmin"
+                (click)="$event.stopPropagation(); openDeletedModal()">
+                <span class="material-icons">delete_sweep</span>
+                View Deleted Schemes
+            </button>
+            <button type="button" class="secondary-header-action draft-action"
+                (click)="$event.stopPropagation(); openDraftsModal()">
+                <span class="material-icons">edit_note</span>
+                View Draft Schemes
+            </button>
+            <button type="button" class="primary-action" (click)="$event.stopPropagation(); addNewScheme()">
+                <span class="material-icons">add</span>
+                Add New Scheme
+            </button>
+        </div>
     </header>
 
 

@@ -1802,3 +1802,47 @@ td {
     width: 100%;
   }
 }
+
+@media (min-width: 1025px) {
+  /* Desktop and laptop: header action buttons in top-right */
+  .page-header {
+    align-items: center;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .header-actions .secondary-header-action,
+  .header-actions .primary-action {
+    flex-shrink: 0;
+  }
+
+  /* Hide the bottom-actions section on desktop */
+  .bottom-actions {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Tablet and mobile: preserve current layout */
+  .page-header .header-actions {
+    display: none;
+  }
+
+  .bottom-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bottom-actions .secondary-header-action,
+  .bottom-actions .primary-action {
+    width: 100%;
+    justify-content: center;
+  }
+}
