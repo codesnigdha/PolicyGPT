@@ -42,10 +42,12 @@
       </div>
 
       <div class="footer-cta-action">
+        @if (!isAdmin()) {
         <a [routerLink]="getFeedbackRoute()" class="btn-footer-feedback">
           <span class="material-icons">rate_review</span>
           <span>Submit Grievance / Feedback</span>
         </a>
+        }
       </div>
       }
     </div>

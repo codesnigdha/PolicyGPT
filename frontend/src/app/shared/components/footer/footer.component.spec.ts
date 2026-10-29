@@ -8,9 +8,9 @@ import { LoginPromptService } from "../../../core/services/login-prompt.service"
 function setup(role: string | null, loggedIn: boolean) {
   TestBed.resetTestingModule();
   const authStub = {
-    getUserRole: () => role ?? "GUEST",
+    getUserRole: () => role,
     isLoggedIn: () => loggedIn,
-    isGuest: () => !loggedIn || (role ?? "GUEST").toUpperCase() === "GUEST",
+    isGuest: () => !loggedIn || role?.toUpperCase() === "GUEST",
   };
   TestBed.configureTestingModule({
     imports: [FooterComponent],
@@ -126,5 +126,109 @@ describe("FooterComponent role links", () => {
         expect(href!.startsWith("/dashboard/")).toBe(true);
       }
     }
+  });
+
+  describe("Feedback button visibility based on role", () => {
+    it("hides the feedback button for ADMIN role", () => {
+      const fixture = setup("ADMIN", true);
+      const el: HTMLElement = fixture.nativeElement;
+      const feedbackBtn = el.querySelector(".btn-footer-feedback");
+      expect(feedbackBtn).toBeNull();
+      expect(fixture.componentInstance.isAdmin()).toBe(true);
+    });
+
+    it("hides the feedback button for ADMINISTRATOR role (case-insensitive)", () => {
+      const fixture = setup("administrator", true);
+      const el: HTMLElement = fixture.nativeElement;
+      const feedbackBtn = el.querySelector(".btn-footer-feedback");
+      expect(feedbackBtn).toBeNull();
+      expect(fixture.componentInstance.isAdmin()).toBe(true);
+    });
+
+    it("shows the feedback button for CITIZEN role", () => {
+      const fixture = setup("CITIZEN", true);
+      const el: HTMLElement = fixture.nativeElement;
+      const feedbackBtn = el.querySelector(
+        ".btn-footer-feedback",
+      ) as HTMLAnchorElement;
+      expect(feedbackBtn).toBeTruthy();
+      expect(feedbackBtn.textContent).toContain(
+        "Submit Grievance / Feedback",
+      );
+      expect(feedbackBtn.getAttribute("href")).toBe(
+        "/dashboard/citizen/feedback",
+      );
+      expect(fixture.componentInstance.isAdmin()).toBe(false);
+    });
+
+    it("shows the feedback button for GOVERNMENT_OFFICIAL role", () => {
+      const fixture = setup("GOVERNMENT_OFFICIAL", true);
+      const el: HTMLElement = fixture.nativeElement;
+      const feedbackBtn = el.querySelector(
+        ".btn-footer-feedback",
+      ) as HTMLAnchorElement;
+      expect(feedbackBtn).toBeTruthy();
+      expect(feedbackBtn.getAttribute("href")).toBe(
+        "/dashboard/government/feedback",
+      );
+      expect(fixture.componentInstance.isAdmin()).toBe(false);
+    });
+
+    it("shows the feedback button for RESEARCHER role", () => {
+      const fixture = setup("RESEARCHER", true);
+      const el: HTMLElement = fixture.nativeElement;
+      const feedbackBtn = el.querySelector(
+        ".btn-footer-feedback",
+      ) as HTMLAnchorElement;
+      expect(feedbackBtn).toBeTruthy();
+      expect(feedbackBtn.getAttribute("href")).toBe(
+        "/dashboard/researcher/feedback",
+      );
+      expect(fixture.componentInstance.isAdmin()).toBe(false);
+    });
+
+    it("shows the feedback button for ORGANIZATION role", () => {
+      const fixture = setup("ORGANIZATION", true);
+      const el: HTMLElement = fixture.nativeElement;
+      const feedbackBtn = el.querySelector(
+        ".btn-footer-feedback",
+      ) as HTMLAnchorElement;
+      expect(feedbackBtn).toBeTruthy();
+      expect(feedbackBtn.getAttribute("href")).toBe(
+        "/dashboard/organization/feedback",
+      );
+      expect(fixture.componentInstance.isAdmin()).toBe(false);
+    });
+
+    it("shows the feedback button for guest visitors and opens login prompt on click", () => {
+      const fixture = setup(null, false);
+      const el: HTMLElement = fixture.nativeElement;
+      const feedbackBtn = el.querySelector(
+        ".btn-footer-feedback",
+      ) as HTMLButtonElement;
+      expect(feedbackBtn).toBeTruthy();
+      expect(feedbackBtn.textContent).toContain(
+        "Submit Grievance / Feedback",
+      );
+      expect(fixture.componentInstance.isAdmin()).toBe(false);
+    });
+
+    it("does not show the feedback button when authenticated user's role is not yet loaded", () => {
+      const fixture = setup(null, true);
+      const el: HTMLElement = fixture.nativeElement;
+      const feedbackBtn = el.querySelector(".btn-footer-feedback");
+      expect(feedbackBtn).toBeNull();
+    });
+
+    it("keeps all other footer elements intact for admin", () => {
+      const fixture = setup("ADMIN", true);
+      const el: HTMLElement = fixture.nativeElement;
+      expect(el.querySelector(".footer-brand__logo")).toBeTruthy();
+      expect(el.querySelector(".footer-brand__name")).toBeTruthy();
+      expect(el.querySelector(".footer-brand__desc")).toBeTruthy();
+      expect(el.querySelector(".footer-main-nav")).toBeTruthy();
+      expect(el.querySelector(".footer-bottom")).toBeTruthy();
+      expect(el.querySelector(".bottom-legal")).toBeTruthy();
+    });
   });
 });

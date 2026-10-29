@@ -13,8 +13,12 @@ import { LoginPromptService } from "../../../core/services/login-prompt.service"
   styleUrl: "./footer.component.scss",
 })
 export class FooterComponent implements OnInit, OnDestroy {
+  private readonly authService = inject(Auth);
+  private readonly loginPrompt = inject(LoginPromptService);
+  private readonly router = inject(Router);
+
   currentYear = new Date().getFullYear();
-  userRole = signal<string>("GUEST");
+  userRole = signal<string>(this.getInitialRole());
 
   /**
    * Reactive snapshot of the current URL path (query params and fragments
@@ -26,16 +30,34 @@ export class FooterComponent implements OnInit, OnDestroy {
    */
   readonly currentPath = signal<string>("");
   private routerEventsSub?: Subscription;
+  private authSub?: Subscription;
 
-  private readonly authService = inject(Auth);
-  private readonly loginPrompt = inject(LoginPromptService);
-  private readonly router = inject(Router);
+  private getInitialRole(): string {
+    const role = this.authService.getUserRole();
+    if (role) {
+      return role.toUpperCase().trim();
+    }
+    return this.authService.isLoggedIn() ? "" : "GUEST";
+  }
 
   ngOnInit(): void {
     const role = this.authService.getUserRole();
     if (role) {
       this.userRole.set(role.toUpperCase().trim());
+    } else if (!this.authService.isLoggedIn()) {
+      this.userRole.set("GUEST");
     }
+
+    if (this.authService.currentUser$) {
+      this.authSub = this.authService.currentUser$.subscribe((user) => {
+        if (user?.role) {
+          this.userRole.set(user.role.toUpperCase().trim());
+        } else if (!this.authService.isLoggedIn()) {
+          this.userRole.set("GUEST");
+        }
+      });
+    }
+
     this.updateCurrentPath(this.router.url);
     this.routerEventsSub = this.router.events
       .pipe(
@@ -50,6 +72,44 @@ export class FooterComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routerEventsSub?.unsubscribe();
+    this.authSub?.unsubscribe();
+  }
+
+  /**
+   * Returns true if the user's role represents an Administrator,
+   * or if an authenticated user's role is not yet loaded (safely prevents
+   * briefly displaying the feedback button to Admin users during initial render).
+   */
+  isAdmin(): boolean {
+    if (this.authService.isLoggedIn() && !this.isRoleLoaded()) {
+      return true;
+    }
+    const rawRole = this.userRole() || this.authService.getUserRole() || "";
+    const role = rawRole.trim().toUpperCase();
+    return (
+      role === "ADMIN" ||
+      role === "ADMINISTRATOR" ||
+      role === "ADMINISTRATOR_ROLE"
+    );
+  }
+
+  /**
+   * Returns true if the authenticated user's role has been loaded,
+   * or if the user is a logged-out visitor.
+   */
+  isRoleLoaded(): boolean {
+    if (!this.authService.isLoggedIn()) {
+      return true;
+    }
+    const r = (this.userRole() || this.authService.getUserRole() || "").trim();
+    return r.length > 0;
+  }
+
+  /**
+   * Whether the footer CTA feedback button should be rendered.
+   */
+  showFeedbackButton(): boolean {
+    return !this.isAdmin();
   }
 
   private updateCurrentPath(url: string): void {
