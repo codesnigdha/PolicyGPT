@@ -374,15 +374,6 @@ $white: #ffffff;
   }
 }
 
-
-
-
-
-
-
-
-
-
 @media (max-width: 768px) {
   .analytics-header {
     flex-direction: column;
@@ -430,5 +421,34 @@ $white: #ffffff;
   .grid-2,
   .stats-grid {
     break-inside: avoid;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat-card {
+    padding: 16px 14px;
+    min-height: 50px;
+    gap: 8px;
+  }
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+
+    .material-icons {
+      font-size: 20px;
+    }
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .stat-sub {
+    display: none;
   }
 }
