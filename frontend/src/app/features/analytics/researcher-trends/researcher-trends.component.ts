@@ -138,6 +138,8 @@ export class ResearcherTrendsComponent implements OnInit, OnDestroy {
         return "Last 6 Months";
       case "12m":
         return "Last 12 Months";
+      case "90d":
+        return "Last 90 Days";
       case "custom":
         if (this.customFrom && this.customTo) {
           return `${this.formatPickerDay(this.customFrom)} - ${this.formatPickerDay(this.customTo)}`;

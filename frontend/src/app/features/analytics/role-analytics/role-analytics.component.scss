@@ -935,6 +935,108 @@ $white: #ffffff;
    PRINT (Download Report → PDF)
    ============================================================ */
 
+
+
+/* Citizen: horizontal scroll for Activity Trend chart on mobile */
+.role-citizen .data-card[aria-label="Activity trend"] {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Citizen: keep 2 columns on mobile instead of stacking to 1 */
+.role-citizen .stats-grid--3 {
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .role-citizen .analytics-header > .header-right {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .role-citizen .analytics-header > .header-right > * {
+    flex: 0 0 auto;
+  }
+
+  .role-citizen .analytics-header > .header-right .export-wrap {
+    margin-left: auto;
+    flex-shrink: 1;
+  }
+
+  .role-citizen .analytics-header > .header-right .range-pill,
+  .role-citizen .analytics-header > .header-right .btn-download {
+    flex-shrink: 0;
+    min-width: 0;
+  }
+}
+
+/* Citizen: Activity Trend chart mobile readability */
+.role-citizen .chart-container {
+  height: 300px !important;
+  min-height: 300px;
+}
+
+.role-citizen .chart-container canvas {
+  height: 300px !important;
+}
+
+.role-citizen .legend {
+  font-size: 11px !important;
+  padding: 4px !important;
+}
+
+.role-citizen .legend-color-series {
+  font-size: 11px !important;
+}
+
+.role-citizen .axis-label {
+  font-size: 11px !important;
+  fill: #64748b !important;
+}
+
+.role-citizen .grid-line {
+  stroke: #e2e8f0 !important;
+  stroke-width: 1px !important;
+}
+
+.role-citizen .x-axis .tick line,
+.role-citizen .y-axis .tick line {
+  stroke: #e2e8f0 !important;
+  stroke-width: 1px !important;
+}
+
+.role-citizen .tick text {
+  font-size: 10px !important;
+  fill: #64748b !important;
+  text-anchor: middle !important;
+  transform: none !important;
+  white-space: nowrap !important;
+}
+
+.role-citizen .tick text:nth-child(n + 12) {
+  display: none !important;
+}
+
+/* Improve tooltip */
+.role-citizen .chartjs-tooltip {
+  background: #1e293b !important;
+  color: #ffffff !important;
+  border-radius: 4px !important;
+  padding: 8px 12px !important;
+  font-size: 11px !important;
+  pointer-events: none !important;
+}
+
+.role-citizen .chartjs-tooltip .bold {
+  font-weight: 700 !important;
+}
+
+.role-citizen .chartjs-tooltip .value {
+  font-size: 12px !important;
+}
+
 @media print {
   .no-print,
   .export-wrap,
@@ -951,5 +1053,34 @@ $white: #ffffff;
   .grid-3,
   .stats-grid {
     break-inside: avoid;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat-card {
+    padding: 16px 14px;
+    min-height: 50px;
+    gap: 8px;
+  }
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+
+    .material-icons {
+      font-size: 20px;
+    }
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .stat-sub {
+    display: none;
   }
 }

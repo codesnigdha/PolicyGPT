@@ -172,6 +172,8 @@ export class RoleAnalyticsComponent implements OnInit, OnDestroy {
         return "Last 6 Months";
       case "12m":
         return "Last 12 Months";
+      case "90d":
+        return "Last 90 Days";
       case "custom":
         if (this.customFrom && this.customTo) {
           return `${this.formatPickerDay(this.customFrom)} - ${this.formatPickerDay(this.customTo)}`;
@@ -737,6 +739,24 @@ export class RoleAnalyticsComponent implements OnInit, OnDestroy {
     }
   }
 
+
+  isFilterDropdownOpen = false;
+  toggleFilterDropdown(): void {
+    this.isFilterDropdownOpen = !this.isFilterDropdownOpen;
+  }
+  applyFilterPreset(range: string): void {
+    this.isFilterDropdownOpen = false;
+    const rangeMap: Record<string, string> = {
+      "Last 7 Days": "7d",
+      "Last 30 Days": "30d",
+      "Last 90 Days": "90d",
+    };
+    const rangeParam = rangeMap[range] || "30d";
+    this.load();
+  }
+  closeFilter(): void {
+    this.isFilterDropdownOpen = false;
+  }
   get baseRoute(): string {
     return this.config.homeRoute[0];
   }

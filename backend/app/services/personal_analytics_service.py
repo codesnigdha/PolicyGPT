@@ -111,10 +111,7 @@ def _pct_change(current: int, previous: int) -> float | None:
 
 
 def _notification_scope(user_id: int):
-    return or_(
-        Notification.user_id == user_id,
-        Notification.user_id.is_(None),
-    )
+    return Notification.user_id == user_id
 
 
 def _bucket_labels(start: datetime, end: datetime, bucket: str) -> list[dict]:
@@ -285,32 +282,83 @@ def get_personal_analytics(
     ]
 
     # --------------------------------------------------
+    # Compute total activities (needed before pcts)
+    # --------------------------------------------------
+    total_activities = total_searches + saved_policies_count + saved_schemes_count + notifications_total
+
+    # Compute percentages first (before breakdown uses them)
+    # --------------------------------------------------
+    # Category counts for the Activity by Type donut chart.
+    # Percentages are computed from the same filtered dataset so they
+    # always total 100% (allowing for normal rounding differences).
+    if total_activities > 0:
+        raw_pcts = {
+            "searches": total_searches * 100.0 / total_activities,
+            "saved_policies": saved_policies_count * 100.0 / total_activities,
+            "saved_schemes": saved_schemes_count * 100.0 / total_activities,
+            "notifications": notifications_total * 100.0 / total_activities,
+        }
+        # Round each percentage; apply adjustment so the total is exactly 100.0
+        rounded = {k: round(v, 1) for k, v in raw_pcts.items()}
+        total_rounded = sum(rounded.values())
+        diff = round(100.0 - total_rounded, 1)
+        # Distribute the rounding difference across the categories,
+        # starting from the largest remainder, to force exactly 100.0%.
+        if diff != 0:
+            # Compute remainders to pick the category that was closest to
+            # rounding up vs down, and adjust so the total lands on 100.0.
+            remainders = {k: raw_pcts[k] - rounded[k] for k in raw_pcts}
+            # Add diff to the category whose raw value was farthest from its
+            # rounded value (i.e., the one that "lost" the most in rounding).
+            # If diff > 0 we need to add; if diff < 0 we need to subtract.
+            target = max(remainders, key=lambda k: abs(remainders[k]))
+            adjusted = rounded[target] + diff
+            # Guard against going below 0 or above 100
+            adjusted = max(0, min(100, adjusted))
+            rounded[target] = adjusted
+        pcts = rounded
+    else:
+        pcts = {
+            "searches": 0.0,
+            "saved_policies": 0.0,
+            "saved_schemes": 0.0,
+            "notifications": 0.0,
+        }
+
+    # --------------------------------------------------
     # Breakdown + top searches
     # --------------------------------------------------
+    # Category counts for the Activity by Type donut chart.
+    # Percentages are computed from the same filtered dataset so they
+    # always total 100% (allowing for normal rounding differences).
     breakdown = [
         {
             "key": "searches",
             "label": "Searches",
             "count": total_searches,
+            "pct": pcts["searches"],
             "description": "Policy and scheme searches you ran.",
         },
         {
             "key": "saved_policies",
             "label": "Saved Policies",
             "count": saved_policies_count,
+            "pct": pcts["saved_policies"],
             "description": "Policies you bookmarked for later.",
         },
         {
             "key": "saved_schemes",
             "label": "Saved Schemes",
             "count": saved_schemes_count,
+            "pct": pcts["saved_schemes"],
             "description": "Schemes you bookmarked for later.",
         },
         {
             "key": "notifications",
             "label": "Notifications",
             "count": notifications_total,
-            "description": "Alerts delivered to you (incl. broadcast).",
+            "pct": pcts["notifications"],
+            "description": "Alerts delivered to you.",
         },
     ]
     total_activities = sum(b["count"] for b in breakdown)

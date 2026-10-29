@@ -210,7 +210,7 @@ export interface UsageStatisticsResponse {
 // Untracked metrics (views, eligibility checks, comparisons) arrive
 // as explicit zeros with tracked=false — never fabricated.
 
-export type PersonalAnalyticsRange = "7d" | "30d" | "6m" | "12m" | "custom";
+export type PersonalAnalyticsRange = "7d" | "30d" | "6m" | "12m" | "90d" | "custom";
 
 export interface PersonalAnalyticsParams {
   range: PersonalAnalyticsRange;
@@ -243,6 +243,7 @@ export interface BreakdownSlice {
   key: string;
   label: string;
   count: number;
+  pct: number;
   description: string;
 }
 

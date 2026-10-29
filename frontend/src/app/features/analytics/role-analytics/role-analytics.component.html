@@ -61,7 +61,7 @@
         <span class="stat-title">{{ kpi.label }}</span>
         @if (!kpi.tracked) {
         <span class="stat-sub stat-sub--muted">Not tracked yet</span>
-        } @else if (kpi.delta !== null && kpi.delta !== undefined) {
+        } @else if (kpi.delta !== null && kpi.delta !== undefined && role !="citizen") {
         <span class="stat-delta" [class.stat-delta--up]="kpi.delta >= 0" [class.stat-delta--down]="kpi.delta < 0"
           [attr.title]="kpi.deltaHint">
           <span class="material-icons" aria-hidden="true">{{
@@ -83,7 +83,7 @@
   <!-- TREND + DONUT -->
   <div class="grid-2 grid-trend">
     <section class="data-card" aria-label="Activity trend">
-      <div class="card-head">
+      <div class="card-head" style="display: flex; justify-content: space-between; align-items: center;">
         <div>
           <h2>{{ trendTitle }}</h2>
           <p class="card-sub">

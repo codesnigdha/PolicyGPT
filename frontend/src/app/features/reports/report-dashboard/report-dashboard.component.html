@@ -20,7 +20,7 @@
     }
   </nav>
   } @else {
-    <app-loading-indicator size="sm" message="Loading report categories...">
+  <app-loading-indicator size="sm" message="Loading report categories...">
   </app-loading-indicator>
   }
 
@@ -72,13 +72,8 @@
       </div>
       <div class="filter-field">
         <label for="notif-read"><span>Status</span></label>
-        <app-searchable-select
-          id="notif-read"
-          placeholder="All"
-          [searchable]="false"
-          [options]="notifReadOptions"
-          [(ngModel)]="notifState.readFilter"
-        />
+        <app-searchable-select id="notif-read" placeholder="All" [searchable]="false" [options]="notifReadOptions"
+          [(ngModel)]="notifState.readFilter" />
       </div>
     </div>
     <div class="filter-actions">
@@ -173,7 +168,7 @@
     }
   </div>
   } @else {
-    <app-loading-indicator message="Loading summary...">
+  <app-loading-indicator message="Loading summary...">
   </app-loading-indicator>
   }
 
@@ -261,14 +256,9 @@
       @if (tab.types.length > 1) {
       <div class="type-switcher">
         <label [for]="'type-' + tab.key"><span>Report type</span></label>
-        <app-searchable-select
-          [id]="'type-' + tab.key"
-          placeholder="Select report type"
-          [searchable]="false"
-          [options]="typeSelectOptions(tab)"
-          [ngModel]="st.type"
-          (ngModelChange)="st.type = $event; onReportTypeChange(tab.key)"
-        />
+        <app-searchable-select [id]="'type-' + tab.key" placeholder="Select report type" [searchable]="false"
+          [options]="typeSelectOptions(tab)" [ngModel]="st.type"
+          (ngModelChange)="st.type = $event; onReportTypeChange(tab.key)" />
       </div>
       }
 
@@ -356,12 +346,12 @@
           &lt;
         </button>
         <div class="pagination-pages">
-        @for (p of pageNumbers(st); track p) {
-        <button type="button" class="pagination-control pagination-control--page" [style.fontWeight]="p === st.page ? '800' : '600'"
-          (click)="goToPage(st, p)">
-          {{ p }}
-        </button>
-        }
+          @for (p of pageNumbers(st); track p) {
+          <button type="button" class="pagination-control pagination-control--page"
+            [style.fontWeight]="p === st.page ? '800' : '600'" (click)="goToPage(st, p)">
+            {{ p }}
+          </button>
+          }
         </div>
         <button type="button" class="pagination-control" (click)="goToPage(st, st.page + 1)"
           [disabled]="st.page >= totalPages(st)">
@@ -412,26 +402,17 @@
         <div class="filter-field filter-modal-field">
           <label [for]="'filter-' + tab.key + '-' + field.key"><span>{{ field.label }}</span></label>
           @if (field.kind === 'select') {
-          <app-searchable-select
-            [id]="'filter-' + tab.key + '-' + field.key"
-            [placeholder]="field.allLabel ?? 'All'"
+          <app-searchable-select [id]="'filter-' + tab.key + '-' + field.key" [placeholder]="field.allLabel ?? 'All'"
             [searchable]="(field.staticOptions?.length ?? 0) > 6"
-            [searchPlaceholder]="'Search ' + field.label.toLowerCase() + '...'"
-            [options]="field.staticOptions ?? []"
-            [(ngModel)]="st.draftValues[field.key]"
-          />
+            [searchPlaceholder]="'Search ' + field.label.toLowerCase() + '...'" [options]="field.staticOptions ?? []"
+            [(ngModel)]="st.draftValues[field.key]" />
           } @else if (field.kind === 'number') {
           <input type="number" min="1" [id]="'filter-' + tab.key + '-' + field.key"
             [(ngModel)]="st.draftValues[field.key]" placeholder="Any" />
           } @else if (field.kind === 'remote' && st.remoteOptions[field.key]?.length) {
-          <app-searchable-select
-            [id]="'filter-' + tab.key + '-' + field.key"
-            [placeholder]="field.allLabel ?? 'All'"
-            [searchable]="true"
-            [searchPlaceholder]="'Search ' + field.label.toLowerCase() + '...'"
-            [options]="st.remoteOptions[field.key]"
-            [(ngModel)]="st.draftValues[field.key]"
-          />
+          <app-searchable-select [id]="'filter-' + tab.key + '-' + field.key" [placeholder]="field.allLabel ?? 'All'"
+            [searchable]="true" [searchPlaceholder]="'Search ' + field.label.toLowerCase() + '...'"
+            [options]="st.remoteOptions[field.key]" [(ngModel)]="st.draftValues[field.key]" />
           } @else {
           <input type="text" [id]="'filter-' + tab.key + '-' + field.key" [(ngModel)]="st.draftValues[field.key]"
             [placeholder]="st.loadingOptions ? 'Loading options…' : (field.allLabel ?? 'All')" />
