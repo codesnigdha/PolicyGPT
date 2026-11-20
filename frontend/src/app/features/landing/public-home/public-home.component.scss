@@ -45,7 +45,7 @@ $landing-ease: 200ms ease;
   width: 100%;
   min-width: 0;
   margin: 0 auto;
-  padding: 0 60px;
+  padding: 0 40px;
   box-sizing: border-box;
 }
 
@@ -224,7 +224,7 @@ $landing-ease: 200ms ease;
   align-items: flex-start;
   width: 100%;
   margin: 0 auto;
-  padding: 100px 60px;
+  padding: 100px 40px;
   box-sizing: border-box;
 }
 
@@ -755,7 +755,6 @@ button.landing-highlight {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
-  max-width: 1200px;
   margin-top: 30px;
   margin-bottom: 30px;
   margin-inline: auto;
